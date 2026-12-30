@@ -1,0 +1,38 @@
+{
+  "eyebrow": "Self-hosted property assistant",
+  "title": "Property Assistant",
+  "tagline": "Answers guests. Asks you first.",
+  "alt": "A robot, a fox and a drone carry a guest's booking request through five levels: a forged message, a repeated delivery, an invented answer, the owner's approval gate and a double booking. At the end the booking is saved, a clean is scheduled and the income is recorded.",
+  "theme": { "accent": "#f47230", "background": "#0d2422" },
+  "screen": {
+    "type": "browser", "title": "Property dashboard", "url": "localhost:3000",
+    "start": [{ "row": "Maya Example", "status": "draft" }]
+  },
+  "score": { "label": "Guest request", "start": "Unchecked" },
+  "levels": [
+    { "name": "REAL SENDER", "hint": "Is it really WhatsApp?", "obstacle": "impostor", "action": "scan",
+      "problem": "Forged message", "move": "Signature scan",
+      "screen": { "after": [{ "row": "Sam Enquirer", "status": "unanswered", "tone": "bad" }] },
+      "fix": "Fake refused, Sam is in", "source": "whatsapp.py", "status": "Genuine" },
+    { "name": "ONE COPY", "hint": "Same message, sent twice", "obstacle": "slime", "count": 2, "action": "stomp",
+      "problem": "Repeat message", "move": "Duplicate stomp",
+      "fix": "Stored only once", "source": "inbound.py", "status": "Stored once" },
+    { "name": "FACTS ONLY", "hint": "No invented answers", "obstacle": "bug", "action": "zap",
+      "problem": "Made-up answer", "move": "Fact check",
+      "screen": { "after": [{ "row": "Sam Enquirer", "status": "draft", "tone": "good" }, { "row": "Booking request", "status": "pending" }] },
+      "fix": "Dates come from calendar", "source": "graph.py", "status": "Fact-checked" },
+    { "name": "OWNER DECIDES", "hint": "Nothing books itself", "obstacle": "gate",
+      "problem": "Needs approval", "move": "Owner approves",
+      "screen": { "after": [{ "row": "Booking request", "status": "approved", "tone": "good" }] },
+      "fix": "Owner said yes", "source": "approvals.py", "status": "Approved" },
+    { "name": "ONE BOOKING", "hint": "Two guests, same nights", "obstacle": "storm", "action": "zap",
+      "problem": "Double booking", "move": "Database guard",
+      "screen": { "before": [{ "row": "Alex, same nights", "status": "pending" }],
+                  "after": [{ "row": "Sam, 14 to 18 May", "status": "confirmed", "tone": "good" }, { "row": "Alex, same nights", "status": "not free", "tone": "bad" }] },
+      "fix": "Second booking refused", "source": "bookings.py", "status": "Booked" }
+  ],
+  "finale": { "label": "Ready for Sam", "cards": [
+    { "title": "Booking saved", "sub": "in the calendar" },
+    { "title": "Clean scheduled", "sub": "for checkout day" },
+    { "title": "Income recorded", "sub": "in your reports" } ] }
+}
