@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f5f6f4;
+  --color-surface: #ffffff;
+  --color-line: #dfe3df;
+  --color-ink: #1b2422;
+  --color-muted: #5c6865;
+  --color-brand: #1f4e4a;
+  --color-brand-dark: #163a37;
+  --color-brand-soft: #e4eeec;
+  --color-danger: #a92f2f;
+  --color-danger-soft: #fbeaea;
+  --color-caution: #7a5200;
+  --color-caution-soft: #fdf2d9;
+  --color-positive: #1d6b3a;
+  --color-positive-soft: #e5f3ea;
+  /* Chart slots 1 and 2 of a palette checked for color vision deficiency. */
+  --color-series-1: #257de0;
+  --color-series-2: #f47230;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body { @apply bg-canvas text-ink antialiased; font-feature-settings: "tnum"; }
+  button:not(:disabled), select { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+  dialog::backdrop { background: rgb(20 30 28 / 0.45); }
+}
+
+@layer components {
+  .control {
+    @apply w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink disabled:bg-canvas disabled:text-muted;
+  }
+  .card { @apply rounded-lg border border-line bg-surface; }
+  .table th { @apply px-4 py-2.5 text-left text-xs font-medium text-muted; }
+  .table td { @apply border-t border-line px-4 py-3 align-top text-sm; }
+}
